@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Emergence of the Internet Age</title>
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050a0f;
+    --surface: #0a1520;
+    --green: #00ff9d;
+    --cyan: #00e5ff;
+    --amber: #ffb800;
+    --red: #ff2d55;
+    --white: #e8f4f8;
+    --dim: #4a6a7a;
+    --glow-g: 0 0 20px rgba(0,255,157,0.5), 0 0 40px rgba(0,255,157,0.2);
+    --glow-c: 0 0 20px rgba(0,229,255,0.5), 0 0 40px rgba(0,229,255,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Crimson Pro', serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ── SCANLINES OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.08) 2px,
+      rgba(0,0,0,0.08) 4px
+    );
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* ── NOISE TEXTURE ── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9998;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 2rem;
+    padding-top: 8rem;
+    text-align: center;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,255,157,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,157,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridShift 20s linear infinite;
+    perspective: 600px;
+    transform: perspective(600px) rotateX(15deg);
+    transform-origin: bottom center;
+  }
+
+  @keyframes gridShift {
+    from { background-position: 0 0; }
+    to   { background-position: 0 60px; }
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.08) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50%       { transform: scale(1.1); opacity: 1; }
+  }
+
+  .eyebrow {
+    font-family: 'VT323', monospace;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--green);
+    letter-spacing: 0.4em;
+    text-shadow: var(--glow-g);
+    animation: fadeUp 0.8s ease both;
+    margin-bottom: 1.5rem;
+  }
+
+  .eyebrow::before { content: '> '; opacity: 0.6; }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 9rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-shadow: 0 0 60px rgba(0,229,255,0.3);
+    animation: fadeUp 0.8s 0.2s ease both;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 span.accent { color: var(--cyan); text-shadow: var(--glow-c); }
+
+  .hero-sub {
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    color: var(--dim);
+    max-width: 580px;
+    margin: 1.5rem auto 0;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: -0.3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'VT323', monospace;
+    color: var(--green);
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    animation: blink 1.4s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(5,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,255,157,0.12);
+  }
+
+  .nav-logo {
+    font-family: 'VT323', monospace;
+    font-size: 1.3rem;
+    color: var(--green);
+    text-shadow: var(--glow-g);
+    letter-spacing: 0.1em;
+  }
+
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 2.5rem;
+  }
+
+  nav a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 0.2s, text-shadow 0.2s;
+  }
+
+  nav a:hover { color: var(--cyan); text-shadow: var(--glow-c); }
+
+  /* ── SECTIONS ── */
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 7rem 2rem;
+  }
+
+  .section-label {
+    font-family: 'VT323', monospace;
+    font-size: 1rem;
+    color: var(--green);
+    letter-spacing: 0.4em;
+    text-shadow: var(--glow-g);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.03em;
+  }
+
+  h2 em { color: var(--cyan); font-style: normal; }
+
+  p {
+    font-size: 1.15rem;
+    color: rgba(232,244,248,0.8);
+    max-width: 680px;
+    margin-bottom: 1.3rem;
+  }
+
+  /* ── TIMELINE ── */
+  #timeline {
+    padding: 7rem 2rem;
+    background: linear-gradient(180deg, transparent, rgba(0,229,255,0.03) 50%, transparent);
+  }
+
+  #timeline > .inner { max-width: 1100px; margin: 0 auto; }
+
+  .tl-track {
+    position: relative;
+    margin-top: 4rem;
+    padding-left: 3rem;
+  }
+
+  .tl-track::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--green), var(--cyan), var(--amber), var(--red));
+    box-shadow: 0 0 12px rgba(0,255,157,0.4);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: -3.4rem;
+    top: 0.4rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: var(--glow-c);
+    border: 2px solid var(--bg);
+  }
+
+  .tl-year {
+    font-family: 'VT323', monospace;
+    font-size: 1.6rem;
+    color: var(--amber);
+    text-shadow: 0 0 12px rgba(255,184,0,0.5);
+    letter-spacing: 0.1em;
+  }
+
+  .tl-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 0.3rem 0 0.6rem;
+  }
+
+  .tl-desc {
+    font-size: 1.05rem;
+    color: rgba(232,244,248,0.7);
+    max-width: 620px;
+    margin: 0;
+  }
+
+  /* ── STATS BAND ── */
+  #stats {
+    background: var(--surface);
+    border-top: 1px solid rgba(0,255,157,0.1);
+    border-bottom: 1px solid rgba(0,255,157,0.1);
+    padding: 5rem 2rem;
+  }
+
+  .stats-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--cyan);
+    text-shadow: var(--glow-c);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: 0.5rem;
+    display: block;
+  }
+
+  /* ── PILLARS GRID ── */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3.5rem;
+  }
+
+  .pillar {
+    border: 1px solid rgba(0,229,255,0.15);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    background: rgba(10,21,32,0.6);
+    cursor: default;
+  }
+
+  .pillar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.05) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .pillar:hover { border-color: rgba(0,229,255,0.45); transform: translateY(-4px); }
+  .pillar:hover::before { opacity: 1; }
+
+  .pillar-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .pillar h3 {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--cyan);
+    margin-bottom: 0.8rem;
+  }
+
+  .pillar p {
+    font-size: 1rem;
+    color: rgba(232,244,248,0.65);
+    margin: 0;
+    max-width: none;
+  }
+
+  /* ── TERMINAL QUOTE ── */
+  .terminal-block {
+    background: #010c05;
+    border: 1px solid rgba(0,255,157,0.3);
+    border-left: 4px solid var(--green);
+    padding: 2.5rem 2.5rem 2.5rem 2rem;
+    margin: 4rem 0;
+    position: relative;
+    font-family: 'VT323', monospace;
+    box-shadow: 0 0 30px rgba(0,255,157,0.08);
+  }
+
+  .terminal-block::before {
+    content: '● ● ●';
+    position: absolute;
+    top: 0.7rem;
+    left: 1.2rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.5em;
+    color: var(--dim);
+  }
+
+  .terminal-block blockquote {
+    font-size: 1.5rem;
+    color: var(--green);
+    text-shadow: var(--glow-g);
+    line-height: 1.5;
+    margin-top: 0.5rem;
+  }
+
+  .terminal-block cite {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1rem;
+    color: var(--dim);
+  }
+
+  /* ── ARPANET DIAGRAM ── */
+  .arpanet-wrap {
+    margin: 3.5rem 0;
+    text-align: center;
+    position: relative;
+  }
+
+  .arpanet-svg { max-width: 600px; width: 100%; }
+
+  /* ── IMPACT SECTION ── */
+  .impact-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 3rem;
+  }
+
+  @media (max-width: 700px) {
+    .impact-cols { grid-template-columns: 1fr; }
+    nav ul { display: none; }
+    nav { padding: 1rem 1.5rem; }
+  }
+
+  .impact-col h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem;
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+
+  .impact-col.pos h3 { color: var(--green); }
+  .impact-col.neg h3 { color: var(--red); text-shadow: 0 0 15px rgba(255,45,85,0.4); }
+
+  .impact-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .impact-col li {
+    font-size: 1.05rem;
+    color: rgba(232,244,248,0.75);
+    padding-left: 1.5rem;
+    position: relative;
+  }
+
+  .impact-col.pos li::before { content: '+'; position: absolute; left: 0; color: var(--green); font-family: 'Space Mono', monospace; }
+  .impact-col.neg li::before { content: '−'; position: absolute; left: 0; color: var(--red); font-family: 'Space Mono', monospace; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(0,255,157,0.12);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  footer p {
+    font-family: 'VT323', monospace;
+    font-size: 1rem;
+    color: var(--dim);
+    letter-spacing: 0.2em;
+    max-width: none;
+    margin: 0 auto 0.3rem;
+  }
+
+  footer .green { color: var(--green); }
+
+  /* ── SEPARATOR ── */
+  .sep {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,229,255,0.3), transparent);
+    margin: 0;
+  }
+
+  /* ── GLITCH EFFECT - H1 hero ── */
+  .glitch {
+    position: relative;
+  }
+
+  .glitch::before,
+  .glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: inherit;
+    line-height: inherit;
+  }
+
+  .glitch::before {
+    color: var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    transform: translateX(-3px);
+    animation: glitch1 2.5s infinite;
+  }
+
+  .glitch::after {
+    color: var(--cyan);
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    transform: translateX(3px);
+    animation: glitch2 2.5s infinite;
+  }
+
+  @keyframes glitch1 {
+    0%,85%,100% { transform: translateX(-3px) skewX(0deg); opacity: 0; }
+    87%          { transform: translateX(-6px) skewX(-2deg); opacity: 0.9; }
+    89%          { transform: translateX(4px)  skewX(2deg);  opacity: 0.6; }
+    91%          { transform: translateX(-2px) skewX(0deg);  opacity: 0.8; }
+  }
+
+  @keyframes glitch2 {
+    0%,85%,100% { transform: translateX(3px) skewX(0deg);  opacity: 0; }
+    88%          { transform: translateX(6px)  skewX(2deg);  opacity: 0.9; }
+    90%          { transform: translateX(-4px) skewX(-2deg); opacity: 0.5; }
+    92%          { transform: translateX(2px)  skewX(0deg);  opacity: 0.7; }
+  }
+
+  /* ── GLITCH - section headings ── */
+  .glitch-h2 {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-h2::before,
+  .glitch-h2::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    pointer-events: none;
+  }
+
+  .glitch-h2::before {
+    color: var(--red);
+    clip-path: polygon(0 20%, 100% 20%, 100% 45%, 0 45%);
+    animation: hglitch1 4s infinite;
+  }
+
+  .glitch-h2::after {
+    color: var(--green);
+    clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+    animation: hglitch2 4s 0.3s infinite;
+  }
+
+  @keyframes hglitch1 {
+    0%,88%,100% { transform: translateX(0); opacity: 0; }
+    90%          { transform: translateX(-5px); opacity: 0.7; }
+    92%          { transform: translateX(4px);  opacity: 0.5; }
+    94%          { transform: translateX(0);    opacity: 0; }
+  }
+
+  @keyframes hglitch2 {
+    0%,88%,100% { transform: translateX(0); opacity: 0; }
+    91%          { transform: translateX(5px);  opacity: 0.6; }
+    93%          { transform: translateX(-3px); opacity: 0.4; }
+    95%          { transform: translateX(0);    opacity: 0; }
+  }
+
+  /* ── GLITCH - stat numbers ── */
+  .stat-glitch {
+    position: relative;
+    display: inline-block;
+  }
+
+  .stat-glitch::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--red);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: inherit;
+    line-height: inherit;
+    clip-path: polygon(0 30%, 100% 30%, 100% 55%, 0 55%);
+    animation: numglitch 3.5s infinite;
+  }
+
+  @keyframes numglitch {
+    0%,80%,100% { transform: translateX(0);    opacity: 0; }
+    83%          { transform: translateX(-8px); opacity: 0.8; }
+    85%          { transform: translateX(6px);  opacity: 0.5; }
+    87%          { transform: translateX(-3px); opacity: 0; }
+  }
+
+  /* ── GLITCH - timeline years ── */
+  .tl-year {
+    font-family: 'VT323', monospace;
+    font-size: 1.6rem;
+    color: var(--amber);
+    text-shadow: 0 0 12px rgba(255,184,0,0.5);
+    letter-spacing: 0.1em;
+    position: relative;
+    display: inline-block;
+  }
+
+  .tl-year::after {
+    content: attr(data-year);
+    position: absolute;
+    inset: 0;
+    color: var(--cyan);
+    font-family: 'VT323', monospace;
+    clip-path: polygon(0 0, 100% 0, 100% 50%, 0 50%);
+    animation: yearglitch 5s infinite;
+  }
+
+  @keyframes yearglitch {
+    0%,90%,100% { transform: translateX(0);   opacity: 0; }
+    92%          { transform: translateX(-4px); opacity: 0.9; }
+    94%          { transform: translateX(3px);  opacity: 0; }
+  }
+
+  /* ── GLITCH - nav logo ── */
+  .nav-logo {
+    font-family: 'VT323', monospace;
+    font-size: 1.3rem;
+    color: var(--green);
+    text-shadow: var(--glow-g);
+    letter-spacing: 0.1em;
+    position: relative;
+    display: inline-block;
+  }
+
+  .nav-logo::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--red);
+    font-family: 'VT323', monospace;
+    font-size: inherit;
+    clip-path: polygon(0 40%, 100% 40%, 100% 70%, 0 70%);
+    animation: logogl 6s infinite;
+  }
+
+  @keyframes logogl {
+    0%,92%,100% { transform: translateX(0);   opacity: 0; }
+    94%          { transform: translateX(-3px); opacity: 1; }
+    96%          { transform: translateX(2px);  opacity: 0; }
+  }
+
+  /* ── SCREEN FLICKER ── */
+  @keyframes screenFlicker {
+    0%,100%              { opacity: 1; }
+    92%                  { opacity: 1; }
+    92.5%                { opacity: 0.7; }
+    93%                  { opacity: 1; }
+    93.5%                { opacity: 0.85; }
+    94%                  { opacity: 1; }
+  }
+
+  body { animation: screenFlicker 8s infinite; }
+
+  /* ── RGB SPLIT on hover (pillars) ── */
+  .pillar h3 {
+    position: relative;
+    display: inline-block;
+  }
+
+  .pillar:hover h3::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    transform: translateX(-2px);
+    opacity: 0.6;
+    animation: rgbsplit 0.4s steps(1) infinite;
+  }
+
+  @keyframes rgbsplit {
+    0%   { transform: translateX(-2px); clip-path: polygon(0 0,   100% 0,   100% 33%, 0 33%); }
+    33%  { transform: translateX(2px);  clip-path: polygon(0 33%,  100% 33%,  100% 66%, 0 66%); }
+    66%  { transform: translateX(-1px); clip-path: polygon(0 66%, 100% 66%, 100% 100%, 0 100%); }
+  }
+
+
+  /* ── BILLION label ── */
+  .stat-billion {
+    font-family: 'VT323', monospace;
+    font-size: 1.4rem;
+    color: var(--green);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    display: block;
+    text-shadow: var(--glow-g);
+    margin-top: 0.1rem;
+  }
+
+  /* ════════════════════════════════════
+     EXTRA GLITCH LAYER - added pass 2
+  ════════════════════════════════════ */
+
+  /* 1. Full-screen corruption band that sweeps randomly */
+  #glitch-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9997;
+    overflow: hidden;
+  }
+  .glitch-bar {
+    position: absolute;
+    left: 0; right: 0;
+    height: 0;
+    background: var(--cyan);
+    mix-blend-mode: screen;
+    opacity: 0;
+  }
+
+  /* 2. Section labels - typed-corruption glitch */
+  .section-label {
+    position: relative;
+    display: inline-block;
+  }
+  .section-label::after {
+    content: attr(data-glitch);
+    position: absolute;
+    inset: 0;
+    color: var(--red);
+    font-family: 'VT323', monospace;
+    font-size: inherit;
+    letter-spacing: inherit;
+    clip-path: polygon(0 40%, 100% 40%, 100% 65%, 0 65%);
+    animation: labelGlitch 3.5s 0.7s infinite;
+  }
+  @keyframes labelGlitch {
+    0%,82%,100% { transform: translateX(0);    opacity: 0; }
+    84%          { transform: translateX(-7px);  opacity: 1; }
+    86%          { transform: translateX(5px);   opacity: 0.7; }
+    88%          { transform: translateX(-2px);  opacity: 0; }
+  }
+
+  /* 3. Terminal blockquote text-flicker */
+  .terminal-block blockquote {
+    animation: termFlicker 5s infinite;
+  }
+  @keyframes termFlicker {
+    0%,78%,100% { text-shadow: var(--glow-g); opacity: 1; }
+    80%          { text-shadow: 4px 0 var(--red), -4px 0 var(--cyan); opacity: 0.9; }
+    81%          { text-shadow: -3px 0 var(--red),  3px 0 var(--cyan); opacity: 1; }
+    82%          { text-shadow: var(--glow-g); opacity: 0.85; }
+    83%          { text-shadow: 6px 0 var(--red), -6px 0 var(--cyan); opacity: 1; }
+    84%          { text-shadow: var(--glow-g); opacity: 1; }
+  }
+
+  /* 4. Hero h1 - more aggressive, faster, extra skew */
+  .glitch::before {
+    animation: glitch1 1.8s infinite !important;
+  }
+  .glitch::after {
+    animation: glitch2 1.8s infinite !important;
+  }
+  @keyframes glitch1 {
+    0%,78%,100% { transform: translateX(-3px) skewX(0);   opacity: 0; }
+    80%          { transform: translateX(-8px) skewX(-4deg); opacity: 1; }
+    82%          { transform: translateX(5px)  skewX(3deg);  opacity: 0.7; }
+    84%          { transform: translateX(-2px) skewX(0);   opacity: 0; }
+    90%          { transform: translateX(6px)  skewX(2deg);  opacity: 0.5; }
+    91%          { transform: translateX(0);                 opacity: 0; }
+  }
+  @keyframes glitch2 {
+    0%,78%,100% { transform: translateX(3px)  skewX(0);   opacity: 0; }
+    81%          { transform: translateX(8px)  skewX(4deg);  opacity: 1; }
+    83%          { transform: translateX(-5px) skewX(-3deg); opacity: 0.7; }
+    85%          { transform: translateX(2px)  skewX(0);   opacity: 0; }
+    91%          { transform: translateX(-7px) skewX(-2deg); opacity: 0.5; }
+    92%          { transform: translateX(0);                 opacity: 0; }
+  }
+
+  /* 5. Stat numbers - double-layer glitch (red + green) */
+  .stat-glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--green);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: inherit;
+    clip-path: polygon(0 55%, 100% 55%, 100% 80%, 0 80%);
+    animation: numglitch2 2.8s 0.5s infinite;
+  }
+  @keyframes numglitch2 {
+    0%,75%,100% { transform: translateX(0);   opacity: 0; }
+    77%          { transform: translateX(9px);  opacity: 0.9; }
+    79%          { transform: translateX(-5px); opacity: 0.5; }
+    81%          { transform: translateX(0);   opacity: 0; }
+  }
+
+  /* 6. Timeline year - more intense */
+  @keyframes yearglitch {
+    0%,82%,100% { transform: translateX(0);    opacity: 0; }
+    84%          { transform: translateX(-6px);  opacity: 1; }
+    86%          { transform: translateX(5px);   opacity: 0.6; }
+    88%          { transform: translateX(0);    opacity: 0; }
+  }
+
+  /* 7. Nav logo - more frequent */
+  @keyframes logogl {
+    0%,88%,100% { transform: translateX(0); opacity: 0; }
+    90%          { transform: translateX(-5px) skewX(-3deg); opacity: 1; }
+    92%          { transform: translateX(4px)  skewX(2deg);  opacity: 0.7; }
+    94%          { transform: translateX(0); opacity: 0; }
+  }
+
+  /* 8. Body flicker - more intense double-flash */
+  @keyframes screenFlicker {
+    0%,100%   { opacity: 1; }
+    89%        { opacity: 1; }
+    89.2%      { opacity: 0.4; }
+    89.4%      { opacity: 1; }
+    89.6%      { opacity: 0.6; }
+    89.8%      { opacity: 1; }
+    95%        { opacity: 1; }
+    95.1%      { opacity: 0.75; }
+    95.3%      { opacity: 1; }
+  }
+  body { animation: screenFlicker 6s infinite !important; }
+
+  /* 9. Scroll cue RGB split */
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .scroll-cue::before {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: var(--red);
+    animation: cueSplit 2s infinite;
+    pointer-events: none;
+  }
+  @keyframes cueSplit {
+    0%,60%,100% { transform: translateX(0); opacity: 0; }
+    62%          { transform: translateX(-3px); opacity: 0.7; }
+    64%          { transform: translateX(3px);  opacity: 0.5; }
+    66%          { transform: translateX(0); opacity: 0; }
+  }
+
+  /* 10. Pillar border glitch on hover */
+  .pillar:hover {
+    animation: pillarBorderGlitch 0.3s steps(2) infinite;
+  }
+  @keyframes pillarBorderGlitch {
+    0%   { box-shadow: -2px 0 var(--red), 2px 0 var(--cyan); }
+    50%  { box-shadow: 2px 0 var(--green), -2px 0 var(--red); }
+    100% { box-shadow: -2px 0 var(--cyan), 2px 0 var(--green); }
+  }
+
+  /* ── PDF BUTTON ── */
+  .pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 2.2rem;
+    padding: 0.75rem 1.8rem;
+    border: 1px solid rgba(0,229,255,0.4);
+    background: rgba(0,229,255,0.04);
+    color: var(--cyan);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, color 0.25s;
+    animation: fadeUp 0.8s 0.6s ease both;
+  }
+  .pdf-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,229,255,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .pdf-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(0,229,255,0.1);
+    box-shadow: var(--glow-c);
+    color: #fff;
+  }
+  .pdf-btn:hover::before { opacity: 1; }
+  .pdf-btn-icon {
+    font-size: 1rem;
+    color: var(--green);
+    text-shadow: var(--glow-g);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  .pdf-btn-text { position: relative; }
+  .pdf-btn-tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    color: var(--amber);
+    border: 1px solid rgba(255,184,0,0.4);
+    padding: 0.15em 0.45em;
+    text-shadow: 0 0 8px rgba(255,184,0,0.4);
+  }
+  .pdf-btn:hover .pdf-btn-tag {
+    border-color: var(--amber);
+    box-shadow: 0 0 10px rgba(255,184,0,0.3);
+  }
+</style>
+</head>
+<body>
+
+<!-- GLITCH OVERLAY -->
+<div id="glitch-overlay">
+  <div class="glitch-bar" id="gb1"></div>
+  <div class="glitch-bar" id="gb2"></div>
+  <div class="glitch-bar" id="gb3"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" data-text="INTERNET_AGE.EXE">INTERNET_AGE.EXE</div>
+  <ul>
+    <li><a href="#origins">Origins</a></li>
+    <li><a href="#timeline-sec">Timeline</a></li>
+    <li><a href="#revolution">Revolution</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#sources">Images</a></li>
+    <li><a href="#video">Video</a></li>
+    <li><a href="#bibliography">Bibliography</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <h1 class="glitch" data-text="THE INTERNET AGE">THE <span class="accent">INTERNET</span> AGE</h1>
+  <p class="hero-sub">How a Cold War military network became the nervous system of human civilization</p>
+  <a class="pdf-btn" href="data:application/pdf;base64,JVBERi0xLjQNCiWhs8XXDQoxIDAgb2JqDQo8PC9GMSAyIDAgUiAvRjIgMyAwIFIgL0YzIDUgMCBSID4+DQplbmRvYmoNCjIgMCBvYmoNCjw8L0Jhc2VGb250L0hlbHZldGljYS9FbmNvZGluZy9XaW5BbnNpRW5jb2RpbmcvTmFtZS9GMS9TdWJ0eXBlL1R5cGUxL1R5cGUvRm9udD4+DQplbmRvYmoNCjMgMCBvYmoNCjw8L0Jhc2VGb250L0hlbHZldGljYS1Cb2xkL0VuY29kaW5nL1dpbkFuc2lFbmNvZGluZy9OYW1lL0YyL1N1YnR5cGUvVHlwZTEvVHlwZS9Gb250Pj4NCmVuZG9iag0KNCAwIG9iag0KPDwvQ29udGVudHMgMTAgMCBSIC9NZWRpYUJveFsgMCAwIDYxMiA3OTJdL1BhcmVudCA5IDAgUiAvUmVzb3VyY2VzPDwvRm9udCAxIDAgUiAvUHJvY1NldFsvUERGL1RleHQvSW1hZ2VCL0ltYWdlQy9JbWFnZUldPj4vUm90YXRlIDAvVHJhbnM8PD4+L1R5cGUvUGFnZT4+DQplbmRvYmoNCjUgMCBvYmoNCjw8L0Jhc2VGb250L0hlbHZldGljYS1Cb2xkT2JsaXF1ZS9FbmNvZGluZy9XaW5BbnNpRW5jb2RpbmcvTmFtZS9GMy9TdWJ0eXBlL1R5cGUxL1R5cGUvRm9udD4+DQplbmRvYmoNCjcgMCBvYmoNCjw8L1BhZ2VNb2RlL1VzZU5vbmUvUGFnZXMgOSAwIFIgL1R5cGUvQ2F0YWxvZz4+DQplbmRvYmoNCjggMCBvYmoNCjw8L0F1dGhvcihcKGFub255bW91c1wpKS9DcmVhdGlvbkRhdGUoRDoyMDI2MDUyMjE4NDQ1NSswMCcwMCcpL0NyZWF0b3IoXCh1bnNwZWNpZmllZFwpKS9LZXl3b3JkcygpL01vZERhdGUoRDoyMDI2MDUyMjE4NDQ1NSswMCcwMCcpL1Byb2R1Y2VyKFJlcG9ydExhYiBQREYgTGlicmFyeSAtIHd3dy5yZXBvcnRsYWIuY29tKS9TdWJqZWN0KFwodW5zcGVjaWZpZWRcKSkvVGl0bGUoXChhbm9ueW1vdXNcKSkvVHJhcHBlZC9GYWxzZT4+DQplbmRvYmoNCjkgMCBvYmoNCjw8L0NvdW50IDEvS2lkc1sgNCAwIFIgXS9UeXBlL1BhZ2VzPj4NCmVuZG9iag0KMTAgMCBvYmoNCjw8L0ZpbHRlclsvQVNDSUk4NURlY29kZS9GbGF0ZURlY29kZV0vTGVuZ3RoIDEzMDU+PnN0cmVhbQ0KR2F0bTo/I1NhXSY6RjVVZloxQDw8RC9WdWtIUD9BMEQqVydga1hhZCdKNlpNTFFBNklraGdTNDk4XHNUS25GQSEnJjJ0dEZ1Wmg/QTRkNkJkY05kRzcjdFJLcTpDa1pONCsoKm8tQzckP2hEIiVJQDZwS0FBNHI8RkgnWmo+PlVJcEBVKHEyX1IuQSMuTGhvLFo/PSlnL2c8b1otaGtlMUliYmNdW2xrIkNmIyFdaEUnXFlDIT4jL2A1cl4oanJESkxwQl9zSCJKIyZda2I8WSwlPzZfNWtxYjlqNVZlI2MrQUNBLURlMF5AIyg8W3QtQTFhOGVXSzBadTk7T0xlRmU8c29GPmBnWGlLPzohMV1JQkQ3Ni9xYEQhN01LQXU6RjZbKiVDP1U2ZENyUU9XXWA6RF1MPVBdc1g0NC9oPVk7PVBkMmwqYlBqb0lBMEtxIlhbbUkhSiJKJllvTyRtNW9nPSNOZ1VkOD1JT1tgSWBXP2lCVVk4OnE8JF4uPlpfLENfM1RuSVVLJEBIamkyQ1ZpJC8hbjdyMXU6SFFDXG1RSj42ZXFwbjs+O0wyOk5sIjg8XD8vXjUyK0koI0I4TEdWbkgycEUzWnBMZ1ElcF09Q29LPGFGQ2NfMTs0JSQ2cDw0YiFOcHNgKUg1SF1rMC1kREFganRVPDY2bGhjME5RbDRtYyc3ZytWbyU1LF4tMEo/NmthIlZ0aHEscmJnJ0IoM3BUP1MkWTFfL1QucitkdU1fdGRwPidXTGNgR0lmaGVbPEFMTTRPJFhxKl8wOjpkVGtba08vWm1VQjtlOkxLW21vKjFgQyZ0LnUwN0dEbzQkYm04Sz4jVm1tZFhFSFBpTi9FZzNjVToqWXFSOklmKDJPTC1FY14rMnRDLF5gRyNGaSQpK0JTdSFtSkVXUCNncUVgLS1mXHJrMlJNWG0xMWJ1UFs/SiUxVSojPS9hOHQnSGFvNSZFKVVKRlRLcHQuZ2smcmddSy8hJSdvOlpZbGJmJio2YF09bzk+JDNeUSs5QmJFP28pX2pvK0g0bDEhUUVuUT5jL2c+IV1iJihURCtNaGg4SiIpYUJMOWIrdFgvRFAoJjBfSjE1RGApVVskVk1jUCluI0NBUiY5LVsxVDkqa3NEJDtfK0woPTFrcTFeOkw1T2t1bUZiTnJGRFlgV01DUicoP0s0XCQ0aFA+LjA4QV1yWlglN1o+QE0uKl1QQEw5YCRXZWMpU1JcV2QlPy9bXFdwWDBiTlVBZSVecmk1NmlVOlVwaUs/bS1EUDglanVQWWVjV2JGUyxXJ2FCNUxccE5DMlApRHU+JiQ7WlFtI0pYUWVNKyRnO3QmRlAtJjBpJl9wYCFrXy5AZUo/UVlpWD1PQHFGa1ZvPitDcTZOPWwkRHIsUl07cEZSW0tVQF81S3J0PGJVIj08TlVpL2BvNUhnYCdJRGxLXUI1J1AiLWxxTjdUPmdZP0ZIUSVgX11IP1FFM3JpUSd1QEsqYClSYDlja0JDYmNKL1RnQl9SIihPMWhBOG5VWjtpT3QoO1JZW109LWI0MTxOKlVxJGQ2RnVxZGNiblFJcGY+bz9naERDMT1DRkQsWFhZQ2k/VU5GK1A3JWRZcV5SJGBwJVNvWUoqV0IyUmxxKkBQXiY8ImZNME1uNVp0TFVcSDlDbEBIZVM1TkAuYHVXRlZHcUFnRDNKam9caz8jNiI+XlUjUlYiRiFNYjgkMVByckhzJEMvRn4+DQplbmRzdHJlYW0NCmVuZG9iag0KeHJlZg0KMCA2DQowMDAwMDAwMDAwIDY1NTM1IGYNCjAwMDAwMDAwMTcgMDAwMDAgbg0KMDAwMDAwMDA3MCAwMDAwMCBuDQowMDAwMDAwMTY5IDAwMDAwIG4NCjAwMDAwMDAyNzMgMDAwMDAgbg0KMDAwMDAwMDQ0NSAwMDAwMCBuDQo3IDQNCjAwMDAwMDA1NTYgMDAwMDAgbg0KMDAwMDAwMDYyMiAwMDAwMCBuDQowMDAwMDAwODg2IDAwMDAwIG4NCjAwMDAwMDA5NDIgMDAwMDAgbg0KdHJhaWxlcg0KPDwvSW5mbyA4IDAgUiAvUm9vdCA3IDAgUiAvU2l6ZSAxMS9JRFs8NEM1MkM1Q0M4QjU1MzI5NkZFNkRGQUM4MjI3M0M2NTQ+PDgzNjA4RDJFQkQ5MEVDQkNBQ0QwQzZEQzA1RDUyQ0E2Pl0+Pg0Kc3RhcnR4cmVmDQoyMzM3DQolJUVPRg0K" download="The_Emergence_of_The_Internet.pdf" target="_blank" rel="noopener">
+    <span class="pdf-btn-icon">⬡</span>
+    <span class="pdf-btn-text">READ FULL PAPER</span>
+    <span class="pdf-btn-tag">PDF</span>
+  </a>
+  <div class="scroll-cue" data-text="▼ SCROLL TO INITIALIZE ▼">▼ SCROLL TO INITIALIZE ▼</div>
+</div>
+
+<!-- ORIGINS -->
+<div class="sep"></div>
+<section id="origins">
+  <span class="section-label" data-glitch="// 01 · Origins">// 01 · Origins</span>
+  <h2><span class="glitch-h2" data-text="Born in the">Born in the</span> <em>Cold War</em></h2>
+  <p>The Internet wasn't born in a garage. It was forged in Cold War anxiety ▸ when the U.S. feared a single Soviet strike could sever all military communication by destroying one central hub.</p>
+  <p>In 1969, DARPA activated <strong style="color:var(--green)">ARPANET</strong> ▸ the world's first packet-switching network. Data could now travel multiple routes simultaneously, routing around destruction automatically.</p>
+  <p>What began as military infrastructure would, within three decades, rewire commerce, culture, politics, and personal identity across the entire planet.</p>
+
+  <!-- ARPANET SVG Diagram -->
+  <div class="arpanet-wrap">
+    <svg class="arpanet-svg" viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="3" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="rgba(0,229,255,0.6)"/>
+        </marker>
+      </defs>
+      <!-- Connections -->
+      <g stroke="rgba(0,229,255,0.25)" stroke-width="1.5" marker-end="url(#arr)">
+        <line x1="120" y1="100" x2="250" y2="80"/>
+        <line x1="120" y1="100" x2="140" y2="220"/>
+        <line x1="250" y1="80"  x2="380" y2="100"/>
+        <line x1="250" y1="80"  x2="280" y2="200"/>
+        <line x1="380" y1="100" x2="440" y2="220"/>
+        <line x1="140" y1="220" x2="280" y2="200"/>
+        <line x1="280" y1="200" x2="440" y2="220"/>
+        <line x1="380" y1="100" x2="280" y2="200"/>
+        <line x1="120" y1="100" x2="280" y2="200"/>
+      </g>
+      <!-- Nodes -->
+      <g filter="url(#glow)">
+        <circle cx="120" cy="100" r="18" fill="#050a0f" stroke="#00ff9d" stroke-width="2"/>
+        <circle cx="250" cy="80"  r="18" fill="#050a0f" stroke="#00e5ff" stroke-width="2"/>
+        <circle cx="380" cy="100" r="18" fill="#050a0f" stroke="#00ff9d" stroke-width="2"/>
+        <circle cx="140" cy="220" r="18" fill="#050a0f" stroke="#00e5ff" stroke-width="2"/>
+        <circle cx="280" cy="200" r="22" fill="#050a0f" stroke="#ffb800" stroke-width="2.5"/>
+        <circle cx="440" cy="220" r="18" fill="#050a0f" stroke="#00ff9d" stroke-width="2"/>
+      </g>
+      <!-- Labels -->
+      <g font-family="VT323, monospace" fill="#4a6a7a" font-size="13" text-anchor="middle">
+        <text x="120"  y="76">UCLA</text>
+        <text x="250"  y="56">SRI</text>
+        <text x="380"  y="76">UCSB</text>
+        <text x="140"  y="254">Utah</text>
+        <text x="280"  y="235" fill="#ffb800">ARPANET</text>
+        <text x="280"  y="249" fill="#ffb800">HUB</text>
+        <text x="440"  y="254">MIT</text>
+      </g>
+      <!-- Animated data packet -->
+      <circle r="4" fill="#00ff9d" opacity="0.9" filter="url(#glow)">
+        <animateMotion dur="9s" repeatCount="indefinite" rotate="auto">
+          <mpath href="#packet-path"/>
+        </animateMotion>
+      </circle>
+      <path id="packet-path" d="M120,100 L250,80 L380,100 L440,220 L280,200 L140,220 L120,100" fill="none"/>
+    </svg>
+    <p style="font-family:'VT323',monospace;color:var(--dim);font-size:1rem;letter-spacing:0.2em;margin-top:-0.5rem">ARPANET ▸ 1969 · FIRST FOUR NODES</p>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<div class="sep"></div>
+<div id="timeline-sec" id="timeline">
+  <div class="inner" style="max-width:1100px;margin:0 auto;padding:7rem 2rem;">
+    <span class="section-label" data-glitch="// 02 · Timeline">// 02 · Timeline</span>
+    <h2><span class="glitch-h2" data-text="Decades of">Decades of</span> <em>Revolution</em></h2>
+    <div class="tl-track">
+      <div class="tl-item">
+        <div class="tl-year" data-year="1969">1969</div>
+        <div class="tl-title">ARPANET Goes Live</div>
+        <p class="tl-desc">The first message sent between UCLA and Stanford crashes after two letters: "LO" ▸ an accidental abbreviation of "LOGIN."</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year" data-year="1972">1972</div>
+        <div class="tl-title">Email Invented</div>
+        <p class="tl-desc">Ray Tomlinson introduces electronic mail and the now-iconic @ symbol, allowing messages to be routed to any user on any host. Overnight, communication is transformed.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year" data-year="1983">1983</div>
+        <div class="tl-title">TCP/IP ▸ The Common Language</div>
+        <p class="tl-desc">ARPANET adopts the Transmission Control Protocol / Internet Protocol, creating a universal standard that allows any network to connect to any other. The modern Internet is officially born.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year" data-year="1991">1991</div>
+        <div class="tl-title">The World Wide Web</div>
+        <p class="tl-desc">Tim Berners-Lee releases the WWW to the public. Hypertext links, browsers, and web pages make the Internet navigable for non-technical users for the first time.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year" data-year="1994–1999">1994–1999</div>
+        <div class="tl-title">The Dot-Com Boom</div>
+        <p class="tl-desc">Amazon, eBay, Google explode onto the scene. Venture capital floods in, the Nasdaq soars 400%. A new economy seems to promise limitless growth.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year" data-year="2000–2001">2000–2001</div>
+        <div class="tl-title">The Dot-Com Crash</div>
+        <p class="tl-desc">The bubble bursts. Over $5 trillion in market value evaporates. Thousands of companies fold. The survivors ▸ Google, Amazon, eBay ▸ emerge leaner and more dominant than ever.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year" data-year="2004–2007">2004–2007</div>
+        <div class="tl-title">Web 2.0 & Social Media</div>
+        <p class="tl-desc">Facebook, YouTube, Twitter, and the iPhone launch in rapid succession. The Internet shifts from a place people visit to a place people live.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-grid">
+    <div>
+      <span class="stat-num stat-glitch" data-target="5.4" data-text="5.4">0</span>
+      <span class="stat-billion">+ billion</span>
+      <span class="stat-label">Internet users worldwide (2024)</span>
+    </div>
+    <div>
+      <span class="stat-num stat-glitch" data-target="1969" data-text="1969">0</span>
+      <span class="stat-label">Year ARPANET first transmitted data</span>
+    </div>
+    <div>
+      <span class="stat-num stat-glitch" data-target="347" data-text="347">0</span>
+      <span class="stat-billion">billion</span>
+      <span class="stat-label">Emails sent every day (2023)</span>
+    </div>
+    <div>
+      <span class="stat-num stat-glitch" data-target="67" data-text="67">0</span><span class="stat-num" style="font-size:3rem">%</span>
+      <span class="stat-label">Of the world connected to the Internet</span>
+    </div>
+  </div>
+</div>
+
+<!-- REVOLUTION -->
+<div class="sep"></div>
+<section id="revolution">
+  <span class="section-label" data-glitch="// 03 · The Revolution">// 03 · The Revolution</span>
+  <h2><span class="glitch-h2" data-text="Five Forces That">Five Forces That</span> <em>Changed Everything</em></h2>
+  <div class="pillars">
+    <div class="pillar">
+      <h3 data-text="Globalization of Information">Globalization of Information</h3>
+      <p>For the first time, anyone with a connection could access virtually all of recorded human knowledge ▸ instantly, at near-zero cost.</p>
+    </div>
+    <div class="pillar">
+      <h3 data-text="E-Commerce Revolution">E-Commerce Revolution</h3>
+      <p>Amazon began selling books in 1994; by 2024 it ships 1.6 million packages daily. Digital commerce reshaped retail, destroyed malls, and created a global marketplace without borders.</p>
+    </div>
+    <div class="pillar">
+      <h3 data-text="Social Connectivity">Social Connectivity</h3>
+      <p>Movements ▸ political, cultural, social ▸ could now organize and spread across the globe in hours, bypassing every traditional gatekeeper.</p>
+    </div>
+    <div class="pillar">
+      <h3 data-text="New Economy & Work">New Economy & Work</h3>
+      <p>The gig economy, remote work, and entirely new job categories (SEO specialist, UX designer, data scientist) emerged. Silicon Valley became the cultural and financial center of the new world.</p>
+    </div>
+    <div class="pillar">
+      <h3 data-text="Culture & Entertainment">Culture & Entertainment</h3>
+      <p>Napster, Netflix, Spotify, and YouTube redefined how art is made, distributed, and monetized. Every established media industry was forced to transform or die.</p>
+    </div>
+    <div class="pillar">
+      <h3 data-text="Politics & Democracy">Politics & Democracy</h3>
+      <p>The 2008 Obama campaign pioneered digital grassroots organizing. Social media later became a battleground for disinformation, foreign interference, and democratic discourse.</p>
+    </div>
+  </div>
+
+  <div class="terminal-block">
+    <blockquote>"The Internet is becoming the town square for the global village of tomorrow."</blockquote>
+    <cite>▸ Bill Gates, 1999</cite>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<div class="sep"></div>
+<section id="impact">
+  <span class="section-label" data-glitch="// 04 · Impact">// 04 · Impact</span>
+  <h2><span class="glitch-h2" data-text="A Double-Edged">A Double-Edged</span> <em>Revolution</em></h2>
+  <p>The Internet Age delivered extraordinary gifts to humanity ▸ and introduced dangers its creators never envisioned.</p>
+  <div class="impact-cols">
+    <div class="impact-col pos">
+      <h3>Transformative Gains</h3>
+      <ul>
+        <li>Universal access to knowledge and education</li>
+        <li>Democratization of publishing and creativity</li>
+        <li>Global economic growth and new industries</li>
+        <li>Telemedicine and digital health tools</li>
+        <li>Instant cross-border communication</li>
+        <li>Coordination of humanitarian aid</li>
+        <li>Political organizing and civil rights movements</li>
+      </ul>
+    </div>
+    <div class="impact-col neg">
+      <h3>Critical Challenges</h3>
+      <ul>
+        <li>Disinformation and "post-truth" politics</li>
+        <li>Mass surveillance by governments & corporations</li>
+        <li>Cybercrime and ransomware attacks</li>
+        <li>Mental health crisis ▸ especially among teens</li>
+        <li>Job displacement through automation</li>
+        <li>Digital divide between rich and poor nations</li>
+        <li>Erosion of privacy and personal data rights</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="terminal-block" style="margin-top:4rem">
+    <blockquote>"We shape our tools, and thereafter our tools shape us."</blockquote>
+    <cite>▸ Marshall McLuhan</cite>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- PRIMARY SOURCES -->
+<section id="sources">
+  <span class="section-label" data-glitch="// 05 · Primary Sources">// 05 · Primary Sources</span>
+  <h2><em>Primary</em> Source Images</h2>
+
+  <div class="sources-grid">
+
+    <!-- IMAGE 1: ARPANET 1969 napkin map -->
+    <div class="src-card">
+      <div class="src-img-wrap">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:#0a0f0a">
+          <defs>
+            <filter id="f1"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/></filter>
+          </defs>
+          <!-- paper texture bg -->
+          <rect width="400" height="240" fill="#f5f0e0" rx="2"/>
+          <rect width="400" height="240" fill="rgba(0,0,0,0.06)" rx="2"/>
+          <!-- ruled lines like real napkin -->
+          <g stroke="#c8c0a8" stroke-width="0.4" opacity="0.6">
+            <line x1="0" y1="40" x2="400" y2="40"/><line x1="0" y1="60" x2="400" y2="60"/>
+            <line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="100" x2="400" y2="100"/>
+            <line x1="0" y1="120" x2="400" y2="120"/><line x1="0" y1="140" x2="400" y2="140"/>
+            <line x1="0" y1="160" x2="400" y2="160"/><line x1="0" y1="180" x2="400" y2="180"/>
+            <line x1="0" y1="200" x2="400" y2="200"/>
+          </g>
+          <!-- connections - hand-drawn look -->
+          <g stroke="#1a3a8a" stroke-width="2" fill="none" opacity="0.85" filter="url(#paper)">
+            <line x1="100" y1="90" x2="200" y2="70"/>
+            <line x1="200" y1="70" x2="300" y2="90"/>
+            <line x1="100" y1="90" x2="130" y2="170"/>
+            <line x1="300" y1="90" x2="270" y2="170"/>
+            <line x1="130" y1="170" x2="270" y2="170"/>
+            <line x1="200" y1="70" x2="200" y2="170"/>
+          </g>
+          <!-- nodes -->
+          <g filter="url(#f1)">
+            <circle cx="100" cy="90" r="14" fill="#f5f0e0" stroke="#1a3a8a" stroke-width="2.5"/>
+            <circle cx="200" cy="70" r="14" fill="#f5f0e0" stroke="#1a3a8a" stroke-width="2.5"/>
+            <circle cx="300" cy="90" r="14" fill="#f5f0e0" stroke="#1a3a8a" stroke-width="2.5"/>
+            <circle cx="130" cy="170" r="14" fill="#f5f0e0" stroke="#1a3a8a" stroke-width="2.5"/>
+            <circle cx="270" cy="170" r="14" fill="#f5f0e0" stroke="#1a3a8a" stroke-width="2.5"/>
+          </g>
+          <!-- node labels -->
+          <g font-family="serif" font-size="11" fill="#1a3a8a" text-anchor="middle" font-style="italic">
+            <text x="100" y="68">UCLA</text>
+            <text x="200" y="48">SRI</text>
+            <text x="300" y="68">UCSB</text>
+            <text x="130" y="200">Utah</text>
+            <text x="270" y="200">RAND</text>
+          </g>
+          <!-- title -->
+          <text x="200" y="228" font-family="serif" font-size="10" fill="#6b5a3a" text-anchor="middle" font-style="italic">ARPANET - December 1969  (recreation of original sketch)</text>
+        </svg>
+      </div>
+      <div class="src-meta">
+        <div class="src-year">1969</div>
+        <div class="src-title">ARPANET - The Original 4-Node Map</div>
+        <p class="src-desc">Hand-drawn diagram of the first four nodes of ARPANET: UCLA, SRI, UCSB, and Utah - the birth of the Internet on October 29, 1969.</p>
+        <div class="src-credit">Based on: Wikimedia Commons · Public Domain</div>
+      </div>
+    </div>
+
+    <!-- IMAGE 2: ARPANET 1977 US geographic expansion -->
+    <div class="src-card">
+      <div class="src-img-wrap">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:#050a0f">
+          <defs>
+            <filter id="glow2"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+          <rect width="400" height="240" fill="#050a0f"/>
+          <!-- rough US outline -->
+          <path d="M60,60 L80,50 L120,48 L160,44 L200,46 L240,44 L280,50 L310,55 L330,65 L340,80 L335,100 L320,115 L300,120 L280,125 L270,140 L260,155 L240,165 L220,160 L200,165 L180,168 L160,165 L140,158 L120,155 L100,145 L80,130 L65,115 L55,95 L55,75 Z"
+            fill="rgba(0,229,255,0.04)" stroke="rgba(0,229,255,0.2)" stroke-width="1"/>
+          <!-- network connections -->
+          <g stroke="rgba(0,255,157,0.4)" stroke-width="1" fill="none">
+            <line x1="95" y1="95" x2="130" y2="80"/><line x1="130" y1="80" x2="185" y2="75"/>
+            <line x1="185" y1="75" x2="230" y2="78"/><line x1="230" y1="78" x2="280" y2="85"/>
+            <line x1="280" y1="85" x2="305" y2="100"/><line x1="185" y1="75" x2="175" y2="110"/>
+            <line x1="175" y1="110" x2="210" y2="120"/><line x1="210" y1="120" x2="250" y2="115"/>
+            <line x1="175" y1="110" x2="145" y2="125"/><line x1="145" y1="125" x2="120" y2="135"/>
+            <line x1="230" y1="78" x2="245" y2="105"/><line x1="280" y1="85" x2="265" y2="115"/>
+            <line x1="95" y1="95" x2="110" y2="120"/><line x1="110" y1="120" x2="120" y2="135"/>
+            <line x1="210" y1="120" x2="220" y2="140"/><line x1="220" y1="140" x2="200" y2="155"/>
+          </g>
+          <!-- nodes -->
+          <g filter="url(#glow2)">
+            <g fill="#050a0f" stroke="#00ff9d" stroke-width="1.5">
+              <circle cx="95" cy="95" r="5"/><circle cx="130" cy="80" r="5"/>
+              <circle cx="185" cy="75" r="6"/><circle cx="230" cy="78" r="5"/>
+              <circle cx="280" cy="85" r="5"/><circle cx="305" cy="100" r="5"/>
+              <circle cx="175" cy="110" r="5"/><circle cx="210" cy="120" r="5"/>
+              <circle cx="250" cy="115" r="5"/><circle cx="145" cy="125" r="5"/>
+              <circle cx="120" cy="135" r="5"/><circle cx="245" cy="105" r="4"/>
+              <circle cx="265" cy="115" r="4"/><circle cx="110" cy="120" r="4"/>
+              <circle cx="220" cy="140" r="4"/><circle cx="200" cy="155" r="4"/>
+            </g>
+          </g>
+          <!-- labels for major nodes -->
+          <g font-family="'VT323', monospace" font-size="8" fill="rgba(0,229,255,0.7)" text-anchor="middle">
+            <text x="95" y="84">UCLA</text><text x="130" y="69">SRI</text>
+            <text x="185" y="64">UIUC</text><text x="280" y="74">MIT</text>
+            <text x="305" y="90">Harvard</text><text x="175" y="122">Texas</text>
+          </g>
+          <text x="200" y="228" font-family="monospace" font-size="9" fill="rgba(0,229,255,0.4)" text-anchor="middle">ARPANET LOGICAL MAP - MARCH 1977 · 16 NODES</text>
+        </svg>
+      </div>
+      <div class="src-meta">
+        <div class="src-year">1977</div>
+        <div class="src-title">ARPANET Expands Across America</div>
+        <p class="src-desc">By 1977, ARPANET had grown from 4 nodes to over 16 universities and research centers across the United States - the forerunner of the modern Internet.</p>
+        <div class="src-credit">Based on: BBN/DARPA official map · Public Domain</div>
+      </div>
+    </div>
+
+    <!-- IMAGE 3: NASDAQ dot-com bubble chart -->
+    <div class="src-card">
+      <div class="src-img-wrap">
+        <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;background:#050a0f">
+          <defs>
+            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(0,229,255,0.3)"/>
+              <stop offset="100%" stop-color="rgba(0,229,255,0)"/>
+            </linearGradient>
+            <linearGradient id="crashGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="rgba(255,45,85,0.3)"/>
+              <stop offset="100%" stop-color="rgba(255,45,85,0)"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="240" fill="#050a0f"/>
+          <!-- grid lines -->
+          <g stroke="rgba(74,106,122,0.2)" stroke-width="0.5">
+            <line x1="50" y1="30" x2="380" y2="30"/>
+            <line x1="50" y1="70" x2="380" y2="70"/>
+            <line x1="50" y1="110" x2="380" y2="110"/>
+            <line x1="50" y1="150" x2="380" y2="150"/>
+            <line x1="50" y1="190" x2="380" y2="190"/>
+          </g>
+          <!-- axes -->
+          <line x1="50" y1="20" x2="50" y2="200" stroke="rgba(74,106,122,0.6)" stroke-width="1"/>
+          <line x1="50" y1="200" x2="390" y2="200" stroke="rgba(74,106,122,0.6)" stroke-width="1"/>
+          <!-- Y labels -->
+          <g font-family="monospace" font-size="8" fill="rgba(74,106,122,0.8)" text-anchor="end">
+            <text x="44" y="33">5000</text>
+            <text x="44" y="73">4000</text>
+            <text x="44" y="113">3000</text>
+            <text x="44" y="153">2000</text>
+            <text x="44" y="193">1000</text>
+          </g>
+          <!-- X labels -->
+          <g font-family="monospace" font-size="8" fill="rgba(74,106,122,0.8)" text-anchor="middle">
+            <text x="70" y="212">1995</text>
+            <text x="130" y="212">1996</text>
+            <text x="190" y="212">1997</text>
+            <text x="250" y="212">1999</text>
+            <text x="310" y="212">2001</text>
+            <text x="370" y="212">2002</text>
+          </g>
+          <!-- BOOM fill area -->
+          <path d="M60,190 L80,186 L100,182 L120,175 L140,168 L160,155 L180,138 L200,115 L215,85 L225,50 L230,32 L235,32 Z L235,200 L60,200 Z"
+            fill="url(#chartGrad)" opacity="0.7"/>
+          <!-- CRASH fill area -->
+          <path d="M235,32 L240,38 L250,55 L265,85 L280,120 L300,150 L320,170 L340,180 L360,185 L375,187 L375,200 L235,200 Z"
+            fill="url(#crashGrad)" opacity="0.7"/>
+          <!-- BOOM line -->
+          <polyline points="60,190 80,186 100,182 120,175 140,168 160,155 180,138 200,115 215,85 225,50 230,32"
+            fill="none" stroke="#00e5ff" stroke-width="2" stroke-linejoin="round"/>
+          <!-- CRASH line -->
+          <polyline points="230,32 235,38 250,55 265,85 280,120 300,150 320,170 340,180 360,185 375,187"
+            fill="none" stroke="#ff2d55" stroke-width="2" stroke-linejoin="round"/>
+          <!-- PEAK label -->
+          <line x1="230" y1="32" x2="230" y2="200" stroke="rgba(255,184,0,0.4)" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="232" y="42" font-family="monospace" font-size="8" fill="#ffb800">PEAK</text>
+          <text x="232" y="52" font-family="monospace" font-size="8" fill="#ffb800">Mar 2000</text>
+          <text x="232" y="62" font-family="monospace" font-size="8" fill="#ffb800">5,048</text>
+          <!-- annotations -->
+          <text x="140" y="100" font-family="monospace" font-size="8" fill="rgba(0,229,255,0.6)">+600%</text>
+          <text x="300" y="120" font-family="monospace" font-size="8" fill="rgba(255,45,85,0.8)">−78%</text>
+          <text x="200" y="228" font-family="monospace" font-size="9" fill="rgba(74,106,122,0.7)" text-anchor="middle">NASDAQ COMPOSITE INDEX · DOT-COM BUBBLE 1995–2002</text>
+        </svg>
+      </div>
+      <div class="src-meta">
+        <div class="src-year">1995–2002</div>
+        <div class="src-title">The Dot-Com Bubble &amp; Crash</div>
+        <p class="src-desc">NASDAQ Composite Index: +600% rise from 1995 to March 2000 peak at 5,048 - then a catastrophic 78% crash by October 2002, wiping $5 trillion in value.</p>
+        <div class="src-credit">Based on: NASDAQ historical data · Public Domain</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- VIDEO -->
+<section id="video">
+  <span class="section-label" data-glitch="// 06 · Primary Source Video">// 06 · Primary Source Video</span>
+  <h2><em>Primary</em> Source Video</h2>
+  <div class="video-wrap">
+    <div class="video-label">
+      <div class="src-year">1994</div>
+      <div class="src-title">NBC TODAY SHOW - "What is Internet, Anyway?"</div>
+      <p class="src-desc" style="max-width:none;margin-bottom:1.2rem">Katie Couric and Bryant Gumbel - two of America's most famous anchors - struggle live on air to understand what the Internet even is. A perfect primary source: in 1994, just 3 years after the WWW went public, even mainstream media had no idea what was coming.</p>
+    </div>
+    <div class="video-frame">
+      <iframe
+        src="https://www.youtube.com/embed/UlJku_CSyNg"
+        title="1994 Today Show: What is Internet? Bryant Gumbel & Katie Couric"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+  #video { padding-bottom: 5rem; }
+  .video-wrap {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  @media (max-width: 700px) { .video-wrap { grid-template-columns: 1fr; } }
+  .video-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 1px solid rgba(0,229,255,0.3);
+    box-shadow: 0 0 30px rgba(0,229,255,0.1);
+    overflow: hidden;
+  }
+  .video-frame iframe { width: 100%; height: 100%; display: block; }
+</style>
+
+<div class="sep"></div>
+
+<!-- BIBLIOGRAPHY -->
+<section id="bibliography">
+  <span class="section-label" data-glitch="// 07 · Bibliography">// 07 · Bibliography</span>
+  <h2><em>Bibliography</em></h2>
+
+  <div class="bib-list">
+
+    <div class="bib-entry">
+      <div class="bib-num">01</div>
+      <div class="bib-body">
+        <div class="bib-cat">BOOK</div>
+        <p class="bib-text">Hafner, K., &amp; Lyon, M. (1996). <em>Where wizards stay up late: The origins of the Internet.</em> Simon &amp; Schuster.</p>
+        <p class="bib-note">Foundational history of ARPANET and the engineers who built it. Primary source for the Origins section.</p>
+      </div>
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-num">02</div>
+      <div class="bib-body">
+        <div class="bib-cat">BOOK</div>
+        <p class="bib-text">Berners-Lee, T., &amp; Fischetti, M. (1999). <em>Weaving the Web: The original design and ultimate destiny of the World Wide Web by its inventor.</em> HarperCollins.</p>
+        <p class="bib-note">Written by the inventor of the WWW. Primary source for the 1991 World Wide Web section.</p>
+      </div>
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-num">03</div>
+      <div class="bib-body">
+        <div class="bib-cat">ACADEMIC JOURNAL</div>
+        <p class="bib-text">Leiner, B. M., Cerf, V. G., Clark, D. D., Kahn, R. E., Kleinrock, L., Lynch, D. C., Postel, J., Roberts, L. G., &amp; Wolff, S. (2009). A brief history of the Internet. <em>ACM SIGCOMM Computer Communication Review, 39</em>(5), 22–31. <a class="bib-link" href="https://dl.acm.org/doi/10.1145/1629607.1629613" target="_blank" rel="noopener">https://dl.acm.org/doi/10.1145/1629607.1629613</a></p>
+        <p class="bib-note">Written by the actual inventors of the Internet. Used for the timeline and TCP/IP sections.</p>
+      </div>
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-num">04</div>
+      <div class="bib-body">
+        <div class="bib-cat">MUSEUM / ARCHIVE</div>
+        <p class="bib-text">Computer History Museum. (2023). <em>Internet history.</em> <a class="bib-link" href="https://www.computerhistory.org/internethistory/" target="_blank" rel="noopener">https://www.computerhistory.org/internethistory/</a></p>
+        <p class="bib-note">Comprehensive timeline with primary source documents. Used for the full timeline section and ARPANET images.</p>
+      </div>
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-num">05</div>
+      <div class="bib-body">
+        <div class="bib-cat">RESEARCH INSTITUTE</div>
+        <p class="bib-text">Pew Research Center. (2025). <em>Demographics of Internet and Home Broadband Usage in the United States.</em> <a class="bib-link" href="https://www.pewresearch.org/internet/fact-sheet/internet-broadband/" target="_blank" rel="noopener">https://www.pewresearch.org/internet/fact-sheet/internet-broadband/</a></p>
+        <p class="bib-note">25 years of longitudinal data on internet adoption across American society. Used for the Impact and Revolution sections.</p>
+      </div>
+    </div>
+
+    <div class="bib-entry">
+      <div class="bib-num">06</div>
+      <div class="bib-body">
+        <div class="bib-cat">GOVERNMENT / DATA</div>
+        <p class="bib-text">U.S. Census Bureau. (2024). <em>Internet-Based Services Drove Information Sector Growth.</em> United States Census Bureau. <a class="bib-link" href="https://www.census.gov/library/stories/2024/05/internet-growth.html" target="_blank" rel="noopener">https://www.census.gov/library/stories/2024/05/internet-growth.html</a></p>
+        <p class="bib-note">Official U.S. government data on internet industry growth, broadband adoption, and economic impact from 2000 to present.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  #bibliography { padding-bottom: 5rem; }
+
+  .bib-list {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .bib-entry {
+    display: flex;
+    gap: 1.5rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px solid rgba(74,106,122,0.25);
+    opacity: 0;
+    transform: translateX(-16px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .bib-entry.visible { opacity: 1; transform: translateX(0); }
+
+  .bib-num {
+    font-family: 'VT323', monospace;
+    font-size: 1.6rem;
+    color: rgba(0,229,255,0.25);
+    min-width: 2rem;
+    line-height: 1;
+    padding-top: 0.3rem;
+  }
+
+  .bib-cat {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--amber);
+    text-shadow: 0 0 8px rgba(255,184,0,0.3);
+    margin-bottom: 0.5rem;
+  }
+
+  .bib-text {
+    font-size: 1rem;
+    color: rgba(232,244,248,0.85);
+    line-height: 1.6;
+    margin-bottom: 0.4rem;
+    max-width: none;
+  }
+
+  .bib-text em { color: var(--cyan); font-style: italic; }
+
+  .bib-note {
+    font-size: 0.9rem;
+    color: var(--dim);
+    font-style: italic;
+    line-height: 1.5;
+    margin: 0;
+    max-width: none;
+  }
+
+  .bib-link {
+    color: var(--cyan);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0,229,255,0.3);
+    transition: color 0.2s, border-color 0.2s;
+    word-break: break-all;
+  }
+  .bib-link:hover {
+    color: #fff;
+    border-color: var(--cyan);
+    text-shadow: var(--glow-c);
+  }
+</style>
+
+<div class="sep"></div>
+
+<!-- FOOTER -->
+<footer>
+  <p class="green">// END OF TRANSMISSION</p>
+  <p>The Emergence of the Internet Age</p>
+  <p style="margin-top:0.8rem;font-size:0.9rem">ARPANET → INTERNET → WWW → YOU</p>
+</footer>
+
+<script>
+  // Intersection Observer for timeline items
+  const tlItems = document.querySelectorAll('.tl-item');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  tlItems.forEach(el => obs.observe(el));
+
+  // Count-up animation for stats
+  function countUp(el, target, duration, decimals) {
+    const start = performance.now();
+    const step = ts => {
+      const progress = Math.min((ts - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = decimals
+        ? (ease * target).toFixed(1)
+        : Math.round(ease * target).toLocaleString();
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statEls = document.querySelectorAll('.stat-num[data-target]');
+  const statsObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const target = parseFloat(e.target.dataset.target);
+        const decimals = String(target).includes('.');
+        countUp(e.target, target, 1800, decimals);
+        statsObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  statEls.forEach(el => statsObs.observe(el));
+
+  // Bib entries fade-in
+  const bibEntries = document.querySelectorAll('.bib-entry');
+  const bibObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        bibObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  bibEntries.forEach(el => bibObs.observe(el));
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section, #hero');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + cur
+        ? 'var(--cyan)' : '';
+    });
+  });
+
+  // ── RANDOM GLITCH BARS sweeping the screen ──
+  const bars = [document.getElementById('gb1'), document.getElementById('gb2'), document.getElementById('gb3')];
+  const colors = ['#00e5ff','#ff2d55','#00ff9d','#ffb800'];
+  function fireBar(bar) {
+    const top = Math.random() * 100;
+    const h   = Math.random() * 6 + 1;
+    const col = colors[Math.floor(Math.random() * colors.length)];
+    const dur = Math.random() * 80 + 40;
+    bar.style.top     = top + 'vh';
+    bar.style.height  = h + 'px';
+    bar.style.background = col;
+    bar.style.opacity = (Math.random() * 0.25 + 0.05).toString();
+    bar.style.transform = 'translateX(' + (Math.random()*10-5) + 'px)';
+    bar.style.transition = 'none';
+    setTimeout(() => { bar.style.opacity = '0'; bar.style.transition = 'opacity 60ms'; }, dur);
+  }
+  function scheduleGlitch() {
+    const delay = Math.random() * 2200 + 400;
+    setTimeout(() => {
+      const count = Math.random() < 0.3 ? 3 : 1;
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => fireBar(bars[i % bars.length]), i * 35);
+      }
+      scheduleGlitch();
+    }, delay);
+  }
+  scheduleGlitch();
+
+  // ── TEXT CORRUPTION on terminal blockquotes ──
+  const CHARS = '█▓▒░╔╗╚╝║═╠╣╦╩╬01!#@$%&?';
+  document.querySelectorAll('.terminal-block blockquote').forEach(el => {
+    const original = el.textContent;
+    function corrupt() {
+      if (Math.random() > 0.15) { setTimeout(corrupt, Math.random()*4000+2000); return; }
+      let i = 0;
+      const interval = setInterval(() => {
+        let out = '';
+        for (let c = 0; c < original.length; c++) {
+          if (c < i || original[c] === ' ') out += original[c];
+          else out += CHARS[Math.floor(Math.random()*CHARS.length)];
+        }
+        el.textContent = out;
+        i++;
+        if (i > original.length) { el.textContent = original; clearInterval(interval); setTimeout(corrupt, Math.random()*5000+3000); }
+      }, 28);
+    }
+    setTimeout(corrupt, Math.random()*4000+1000);
+  });
+
+  // ── RANDOM stat-number jitter ──
+  document.querySelectorAll('.stat-glitch').forEach(el => {
+    setInterval(() => {
+      if (Math.random() > 0.04) return;
+      const orig = el.textContent;
+      el.style.transform = 'translateX(' + (Math.random()*10-5) + 'px) skewX(' + (Math.random()*6-3) + 'deg)';
+      el.style.filter = 'hue-rotate(' + Math.floor(Math.random()*180) + 'deg)';
+      setTimeout(() => { el.style.transform=''; el.style.filter=''; }, 60);
+    }, 200);
+  });
+</script>
+</body>
+</html>
